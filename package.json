@@ -1,0 +1,25 @@
+{
+  "name": "ournations-data",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Our Nations data: upstream sources, our curation, the committed rows, and the pipeline that publishes them to R2.",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "import": "node scripts/import.mjs",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "sources": "node scripts/sources.mjs"
+  },
+  "devDependencies": {
+    "@poupe/eslint-config": "^0.10.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "mapshaper": "^0.8.22"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
