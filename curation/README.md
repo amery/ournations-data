@@ -6,3 +6,4 @@ file says what it decides and why, and cites its sources.
 | File | What it decides |
 | ---- | --------------- |
 | `cultural-nations.mjs` | which nations the cultural layer shows, their language family, and the administrative units that approximate each one |
+| `un-positions.mjs` | where the UN places a disputed area, when that differs from Natural Earth, with the resolution it rests on |
