@@ -33,6 +33,7 @@ shared by the time slices of the same thing.
 | --- | ---- | ------- |
 | `land` | the land mask under everything | Natural Earth |
 | `physical` | named physical regions and rivers | Natural Earth |
+| `cultural` | 137 cultural, stateless and Indigenous nations | our selection; Natural Earth units |
 | `historical` | states and empires, 1500–2010 | historical-basemaps |
 | `modern` | today's states, for reference; disputed areas | Natural Earth |
 
