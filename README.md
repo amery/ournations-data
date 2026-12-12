@@ -31,6 +31,9 @@ shared by the time slices of the same thing.
 
 | Key | What | Sources |
 | --- | ---- | ------- |
+| `land` | the land mask under everything | Natural Earth |
+| `physical` | named physical regions and rivers | Natural Earth |
+| `modern` | today's states, for reference; disputed areas | Natural Earth |
 
 ## Commands
 

@@ -18,6 +18,9 @@ export const PRECISION = 'precision=0.001';
 /** Path of a committed source file. */
 export const source = (name, file) => path.join(SOURCES, name, file);
 
+/** Natural Earth land, used to clip everything to the coastline. */
+export const LAND = source('natural-earth', 'ne_50m_land.geojson');
+
 /** Whether the module at `url` is the script node was started with. */
 export const isMain = (url) => url === pathToFileURL(process.argv[1]).href;
 
