@@ -48,9 +48,27 @@ npm run import -- <key>          # one division
 npm run build                    # divisions → dist/
 npm run check                    # verify, re-import, compare, build
 npm run lint
+npm run publish:r2               # upload dist/ to R2 as v/<hash>/
 ```
 
 Every commit passes `npm run lint` and `npm run check`.
+
+## Publishing
+
+Files are served from the public R2 bucket `ournations-data` at
+<https://data.ournations.earth>. Each release lives under `v/<hash>/`,
+named after its contents, and never changes. `release.json` at the top of
+the bucket names the current one (its hash, the commit it was built from,
+and the manifest of timelines); the app reads it.
+
+Pushing to `main` publishes and makes the release current (GitHub Actions,
+`.github/workflows/data.yml`). To try data on an app preview without making
+it current, run `npm run build` and `npm run publish:r2`, then set the
+app's `NUXT_PUBLIC_DATA_BASE` to the printed URL.
+
+R2 setup, once: create the bucket, connect the custom domain, and apply
+the CORS policy with
+`npx wrangler r2 bucket cors set ournations-data --file scripts/r2-cors.json`.
 
 ## Licences
 

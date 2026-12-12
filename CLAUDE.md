@@ -30,6 +30,18 @@ See README.md. Run `npm run lint` and `npm run check` before every commit.
 * Commit messages end with the `Co-Authored-By` line only: no
   `Claude-Session:` trailer or other session links.
 
+## Publishing
+
+* `main` publishes through GitHub Actions: `npm run publish:r2 -- --release`
+  uploads `dist/` to `v/<hash>/` (immutable, cached for a year) and
+  replaces `release.json` at the top of the bucket (cached for a minute).
+  The app reads that file; nothing in the app changes when data does.
+* By hand from a cloud session: the Cloudflare token is a network secret
+  for api.cloudflare.com, so run Wrangler with
+  `CLOUDFLARE_API_TOKEN=proxy-injected` and
+  `CLOUDFLARE_ACCOUNT_ID=4a808e2cfd76cb70894c4c7de65db88d`. Publish
+  without `--release` unless asked: `--release` changes the live site.
+
 ## Licences
 
 By directory (LICENSE.md): sources keep their own; `scripts/` MIT;

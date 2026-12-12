@@ -11,13 +11,15 @@
     "import": "node scripts/import.mjs",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
+    "publish:r2": "node scripts/publish.mjs",
     "sources": "node scripts/sources.mjs"
   },
   "devDependencies": {
     "@poupe/eslint-config": "^0.10.2",
     "eslint": "^10.17.0",
     "globals": "^17.15.0",
-    "mapshaper": "^0.8.22"
+    "mapshaper": "^0.8.22",
+    "wrangler": "^4.173.1"
   },
   "engines": {
     "node": ">=22"
