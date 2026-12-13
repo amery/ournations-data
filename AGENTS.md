@@ -1,8 +1,11 @@
-# CLAUDE.md — Our Nations data
+# AGENTS.md
+
+This file guides AI coding assistants (Claude Code, GitHub Copilot, Cody
+and others) working in this repository.
 
 Data for the Our Nations globe (app: `amery/ournations`, which reads the
-published files from R2 and nothing else). Repo: `amery/ournations-data`,
-branch `main`.
+published files from R2 and nothing else). Repository:
+`amery/ournations-data`, branch `main`.
 
 ## Editorial principles
 
