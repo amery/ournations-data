@@ -19,7 +19,17 @@ branch `main`.
 
 ## Commands
 
-See README.md. Run `npm run lint` and `npm run check` before every commit.
+See README.md. Run `pnpm lint` and `pnpm check` before every commit.
+
+`packageManager` in `package.json` pins the pnpm version, and pnpm
+switches to it when started with another. `pnpm-workspace.yaml` holds
+pnpm's settings: `overrides`, and `allowBuilds`, the packages whose
+install scripts may run (`false`: mapshaper's native modules, which the
+pipeline doesn't need). After changing dependencies: `pnpm clean`, then
+`pnpm dedupe` (`clean` runs rimraf, so on a fresh checkout
+`pnpm install` comes first).
+`pnpm generate` writes the rows to `divisions/` (committed), and
+`pnpm build` builds `dist/` from them (published, not committed).
 
 ## Commits
 
@@ -33,13 +43,13 @@ See README.md. Run `npm run lint` and `npm run check` before every commit.
 
 ## Publishing
 
-* `main` publishes through GitHub Actions: `npm run publish:r2 -- --release`
+* `main` publishes through GitHub Actions: `pnpm publish:r2 --release`
   uploads `dist/` to `v/<hash>/` (immutable, cached for a year) and
   replaces `release.json` at the top of the bucket (cached for a minute).
   The app reads that file; nothing in the app changes when data does.
-* By hand, Wrangler needs `wrangler login`, or `CLOUDFLARE_API_TOKEN`
-  (R2 edit) and `CLOUDFLARE_ACCOUNT_ID`. Publish without `--release`
-  unless asked: `--release` changes the live site.
+* By hand, Wrangler needs `pnpm exec wrangler login`, or
+  `CLOUDFLARE_API_TOKEN` (R2 edit) and `CLOUDFLARE_ACCOUNT_ID`. Publish
+  without `--release` unless asked: `--release` changes the live site.
 
 ## Licences
 
@@ -57,7 +67,7 @@ Single quotes, semicolons, 2-space indent, `(arg) =>` parenthesised,
 kebab-case filenames, no abbreviations (`event`, not `e`), no `forEach`,
 helpers hoisted to module scope, top-level await, `undefined` not `null`
 (JSON for mapshaper is the exception, with a disable comment saying why),
-tsdoc comments. `npm run lint:fix` sorts imports and keys.
+tsdoc comments. `pnpm lint` sorts imports and keys.
 
 ## Pipeline notes
 

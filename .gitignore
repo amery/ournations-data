@@ -2,7 +2,7 @@ node_modules
 *.log
 .DS_Store
 
-# Scratch space and build output (`npm run build`; published to R2)
+# Scratch space and build output (`pnpm build`; published to R2)
 .cache
 dist
 

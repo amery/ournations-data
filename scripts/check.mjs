@@ -20,10 +20,10 @@ const list = (directory) => existsSync(directory) ? readdirSync(directory).filte
 const committed = list(ROWS);
 const imported = list(fresh);
 for (const file of new Set([...committed, ...imported])) {
-  if (!committed.includes(file)) problems.push(`${ROWS}/${file} is missing: run npm run import`);
+  if (!committed.includes(file)) problems.push(`${ROWS}/${file} is missing: run pnpm generate`);
   else if (!imported.includes(file)) problems.push(`${ROWS}/${file} has no importer`);
   else if (!readFileSync(path.join(ROWS, file)).equals(readFileSync(path.join(fresh, file)))) {
-    problems.push(`${ROWS}/${file} differs from a fresh import: run npm run import`);
+    problems.push(`${ROWS}/${file} differs from a fresh import: run pnpm generate`);
   }
 }
 if (problems.length > 0) throw new Error(`check failed:\n  ${problems.join('\n  ')}`);
