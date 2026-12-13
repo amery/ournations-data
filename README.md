@@ -48,6 +48,7 @@ pnpm build                       # divisions → dist/
 pnpm check                       # check sources, re-import, compare, build
 pnpm lint                        # fix what ESLint can, report the rest
 pnpm lint:check                  # report only (CI)
+pnpm precommit                   # lint, then check
 pnpm publish:r2                  # upload dist/ to R2 as v/<hash>/
 pnpm clean                       # remove build output and node_modules
 ```

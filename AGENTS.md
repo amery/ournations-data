@@ -22,7 +22,8 @@ published files from R2 and nothing else). Repository:
 
 ## Commands
 
-See README.md. Run `pnpm lint` and `pnpm check` before every commit.
+See README.md. Run `pnpm precommit` (lint, then check) before every
+commit.
 
 `packageManager` in `package.json` pins the pnpm version, and pnpm
 switches to it when started with another. `pnpm-workspace.yaml` holds

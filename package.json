@@ -12,6 +12,7 @@
     "generate": "node scripts/import.mjs",
     "lint": "eslint --fix .",
     "lint:check": "eslint .",
+    "precommit": "run-s lint check",
     "publish:r2": "node scripts/publish.mjs",
     "sources": "git submodule update --init --depth 1 -- sources"
   },
@@ -20,6 +21,7 @@
     "eslint": "^10.17.0",
     "globals": "^17.15.0",
     "mapshaper": "^0.8.22",
+    "npm-run-all2": "^8.0.4",
     "rimraf": "^6.1.5",
     "wrangler": "^4.173.1"
   },
