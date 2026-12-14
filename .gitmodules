@@ -1,0 +1,10 @@
+[submodule "sources/historical-basemaps"]
+	path = sources/historical-basemaps
+	url = https://github.com/aourednik/historical-basemaps
+	branch = master
+	shallow = true
+[submodule "sources/natural-earth"]
+	path = sources/natural-earth
+	url = https://github.com/nvkelso/natural-earth-vector
+	branch = master
+	shallow = true

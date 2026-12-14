@@ -1,12 +1,13 @@
-# Checks every push and pull request; publishes main to R2 and makes it the
-# current release. Needs the repository secrets CLOUDFLARE_API_TOKEN (R2
-# edit rights) and CLOUDFLARE_ACCOUNT_ID.
+# Checks every push to a branch, and pull requests from forks, whose
+# pushes don't run here; publishes main to R2 and makes it the current
+# release. Needs the repository secrets CLOUDFLARE_API_TOKEN (R2 edit
+# rights) and CLOUDFLARE_ACCOUNT_ID.
 name: data
 
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: ['**']
 
 concurrency:
   cancel-in-progress: false
@@ -15,13 +16,28 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    # A pull request from a branch here has been checked on its push.
+    if: (github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository)
     steps:
       - uses: actions/checkout@v7
+      # The sources' git directories, cached by the tree of sources/ (which
+      # holds their pins); when it changes, the latest cache is restored
+      # and the new pins are fetched.
+      - id: sources
+        run: echo "tree=$(git rev-parse HEAD:sources)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6
+        with:
+          key: sources-${{ steps.sources.outputs.tree }}
+          path: .git/modules
+          restore-keys: sources-
       - uses: actions/setup-node@v7
         with:
           cache: npm
           node-version: 26
       - run: npm ci
+      - run: npm run sources
       - run: npm run lint
       - run: npm run check
       - if: github.event_name == 'push' && github.ref == 'refs/heads/main'

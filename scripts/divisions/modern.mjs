@@ -5,6 +5,7 @@
 // the UN recognises, or no state, and its card cites the UN source. Other
 // claims Natural Earth notes keep its state and its note.
 import { UN_POSITIONS } from '../../curation/un-positions.mjs';
+import { COUNTRIES, DISPUTED } from '../../sources/natural-earth.mjs';
 import {
   assignIds,
   collection,
@@ -12,16 +13,12 @@ import {
   readJson,
   run,
   slug,
-  source,
   TMP,
   writeJson,
 } from '../common.mjs';
 
 export const key = 'modern';
 export const attribution = 'Modern borders and disputed areas: Natural Earth, public domain; changed to UN positions (curation/un-positions.mjs, CC BY-SA 4.0).';
-
-const COUNTRIES = source('natural-earth', 'ne_10m_admin_0_countries.geojson');
-const DISPUTED = source('natural-earth', 'ne_10m_admin_0_disputed_areas.geojson');
 
 /** Natural Earth's short notes as sentences: `Admin. by Russia; Claimed by Ukraine` → `Administered by Russia; claimed by Ukraine`. */
 function expandNote(note) {

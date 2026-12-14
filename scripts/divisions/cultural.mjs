@@ -3,22 +3,18 @@ import { FAMILIES, NATIONS } from '../../curation/cultural-nations.mjs';
 // selection is ours (curation/cultural-nations.mjs). Rows hold what a
 // nation is; its colour, family label and label point are derived when
 // building the served file.
+import { COUNTRIES as ADMIN0, PROVINCES as ADMIN1, LAND } from '../../sources/natural-earth.mjs';
 import {
   collection,
-  LAND,
   PRECISION,
   readJson,
   run,
-  source,
   TMP,
   writeJson,
 } from '../common.mjs';
 
 export const key = 'cultural';
 export const attribution = 'Cultural nations: our selection (CC BY-SA 4.0), approximated with Natural Earth administrative units (public domain).';
-
-const ADMIN0 = source('natural-earth', 'ne_10m_admin_0_countries.geojson');
-const ADMIN1 = source('natural-earth', 'ne_10m_admin_1_states_provinces.geojson');
 
 const normalise = (value) => String(value ?? '').normalize('NFC').toLowerCase();
 
