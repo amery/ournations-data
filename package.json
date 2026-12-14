@@ -20,7 +20,7 @@
     "@poupe/eslint-config": "^0.10.2",
     "eslint": "^10.17.0",
     "globals": "^17.15.0",
-    "mapshaper": "^0.8.22",
+    "mapshaper": "^0.8.23",
     "npm-run-all2": "^8.0.4",
     "rimraf": "^6.1.5",
     "wrangler": "^4.173.1"
