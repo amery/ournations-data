@@ -12,9 +12,10 @@ branch `main`.
 * Every claim names its source. Rows may carry `source` (what a specific
   claim rests on: a UN resolution, a correction) and `note`. Fix upstream
   errors in a committed table with the reason, never silently.
-* Upstream data is committed unchanged under `sources/<name>/`, pinned to a
-  commit with sha256 hashes. Our changes live in `curation/` and the
-  scripts, so a diff of `divisions/` shows what each change did.
+* Upstream data is a git submodule at `sources/<name>/`, pinned to a
+  commit; `sources/<name>.mjs` names the files we use. Our changes live in
+  `curation/` and the scripts, so a diff of `divisions/` shows what each
+  change did.
 
 ## Commands
 
@@ -45,7 +46,7 @@ See README.md. Run `npm run lint` and `npm run check` before every commit.
 By directory (LICENSE.md): sources keep their own; `scripts/` MIT;
 `curation/` and rows CC BY-SA 4.0, except rows derived from GPL data
 (`divisions/historical.geojsonl`), which stay GPL-3.0. A new source needs
-its licence in LICENSE.md and its README.
+its licence in LICENSE.md and its `sources/<name>.json`.
 
 ## Style (@poupe/eslint-config)
 

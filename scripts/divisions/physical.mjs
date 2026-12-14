@@ -1,20 +1,17 @@
 // Physical Earth: named physical regions (polygons) and rivers (lines), told
 // apart by `part`. Relief is drawn from remote terrain tiles, not rows.
+import { REGIONS, RIVERS } from '../../sources/natural-earth.mjs';
 import {
   assignIds,
   PRECISION,
   readJson,
   run,
   slug,
-  source,
   TMP,
 } from '../common.mjs';
 
 export const key = 'physical';
 export const attribution = 'Physical regions and rivers: Natural Earth, public domain.';
-
-const RIVERS = source('natural-earth', 'ne_50m_rivers_lake_centerlines.geojson');
-const REGIONS = source('natural-earth', 'ne_10m_geography_regions_polys.geojson');
 
 export async function importRows() {
   await run(`-i ${RIVERS} -filter-fields name,scalerank -rename-fields rank=scalerank -simplify 50% -o ${TMP}/rivers.geojson ${PRECISION}`);

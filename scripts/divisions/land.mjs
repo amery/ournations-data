@@ -1,8 +1,8 @@
 // The land mask under every division (not a division itself): drawn as the
 // base of the style, and used to clip the other divisions at import time.
+import { LAND } from '../../sources/natural-earth.mjs';
 import {
   assignIds,
-  LAND,
   PRECISION,
   readJson,
   run,

@@ -1,6 +1,6 @@
-// Everything a commit must pass: sources match their pinned upstream
-// files, importing from scratch reproduces the committed rows exactly, and
-// the rows build.
+// Everything a commit must pass: the source files the import reads are
+// present, importing from scratch reproduces the committed rows exactly,
+// and the rows build.
 import { existsSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import path from 'node:path';
 
@@ -9,7 +9,9 @@ import { ROWS, TMP } from './common.mjs';
 import { importDivisions } from './import.mjs';
 import { verifySources } from './sources.mjs';
 
-const problems = verifySources();
+const problems = await verifySources();
+// Importing without them would only add noise.
+if (problems.length > 0) throw new Error(`check failed:\n  ${problems.join('\n  ')}`);
 
 const fresh = path.join(TMP, 'check');
 rmSync(fresh, { force: true, recursive: true });

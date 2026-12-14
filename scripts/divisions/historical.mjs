@@ -12,17 +12,17 @@ import {
   RELABEL,
 } from '../../curation/historical-corrections.mjs';
 import { UN_POSITIONS } from '../../curation/un-positions.mjs';
+import { world, YEARS } from '../../sources/historical-basemaps.mjs';
+import { COUNTRIES, DISPUTED, LAND } from '../../sources/natural-earth.mjs';
 import {
   assignIds,
   collection,
   digest,
   hueFromString,
-  LAND,
   PRECISION,
   readJson,
   run,
   slug,
-  source,
   TMP,
   writeJson,
 } from '../common.mjs';
@@ -30,8 +30,6 @@ import {
 export const key = 'historical';
 export const attribution = 'Historical polities: aourednik/historical-basemaps, GPL-3.0\n  https://github.com/aourednik/historical-basemaps\n  with our corrections (curation/historical-corrections.mjs, CC BY-SA 4.0)';
 
-/** Snapshot years available upstream (all are in sources/historical-basemaps/). */
-const YEARS = [1500, 1530, 1600, 1650, 1700, 1715, 1783, 1800, 1815, 1880, 1900, 1914, 1920, 1938, 1945, 1960, 1994, 2010];
 /** Upstream years plus corrected copies in between. */
 const SNAPSHOTS = [...YEARS, ...EXTRA_YEARS].toSorted((a, b) => a - b);
 
@@ -52,9 +50,9 @@ const isGaza = (polygon) => polygon[0].every(([lng]) => lng < 34.6);
 
 /** Natural Earth's West Bank (with the Jerusalem-area disputed areas) and Gaza Strip. */
 function territoryShapes() {
-  const palestine = readJson(source('natural-earth', 'ne_10m_admin_0_countries.geojson')).features
+  const palestine = readJson(COUNTRIES).features
     .find(({ properties }) => properties.ADM0_A3 === 'PSX');
-  const jerusalem = readJson(source('natural-earth', 'ne_10m_admin_0_disputed_areas.geojson')).features
+  const jerusalem = readJson(DISPUTED).features
     .filter(({ properties }) => UN_POSITIONS[properties.BRK_NAME]?.state === 'PSX');
   const parts = polygonsOf(palestine.geometry);
   return {
@@ -120,7 +118,7 @@ async function cutOut(year, features) {
 /** One snapshot: corrected, renamed fields, simplified with its neighbours, clipped to land. */
 async function snapshot(year) {
   const base = YEARS.findLast((upstream) => upstream <= year);
-  const input = source('historical-basemaps', `world_${base}.geojson`);
+  const input = world(base);
   // A missing year would read as an empty world: every row would end there
   // and restart under new ids. Fail instead.
   if (!existsSync(input)) throw new Error(`historical: missing ${input}`);

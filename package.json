@@ -12,7 +12,7 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "publish:r2": "node scripts/publish.mjs",
-    "sources": "node scripts/sources.mjs"
+    "sources": "git submodule update --init --depth 1 -- sources"
   },
   "devDependencies": {
     "@poupe/eslint-config": "^0.10.2",

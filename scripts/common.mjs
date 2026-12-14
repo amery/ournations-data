@@ -5,7 +5,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-/** Upstream data, committed unchanged: `sources/<name>/`. */
+/** Upstream data: a git submodule per source, `sources/<name>/`. */
 export const SOURCES = 'sources';
 /** Scratch space for intermediate files (git-ignored). */
 export const TMP = '.cache';
@@ -14,12 +14,6 @@ export const ROWS = 'divisions';
 /** Build output, published to R2 (git-ignored). */
 export const DIST = 'dist';
 export const PRECISION = 'precision=0.001';
-
-/** Path of a committed source file. */
-export const source = (name, file) => path.join(SOURCES, name, file);
-
-/** Natural Earth land, used to clip everything to the coastline. */
-export const LAND = source('natural-earth', 'ne_50m_land.geojson');
 
 /** Whether the module at `url` is the script node was started with. */
 export const isMain = (url) => url === pathToFileURL(process.argv[1]).href;

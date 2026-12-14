@@ -14,9 +14,9 @@ silently.
 ## Layout
 
 ```text
-sources/<name>/        upstream data, unchanged, pinned to a commit
-  source.json          repository, commit, sha256 of every file
-  README.md            what it is, its licence, how we use it
+sources/<name>/        upstream data: a shallow git submodule
+sources/<name>.json    its name, homepage and licence
+sources/<name>.mjs     the files we use, and how we use them
 curation/              our editorial work (nations, UN positions, corrections)
 divisions/<key>.geojsonl  the dataset: one row per line
 scripts/               the pipeline
@@ -41,17 +41,21 @@ shared by the time slices of the same thing.
 
 ```sh
 npm install
-npm run sources                  # verify sources against their hashes
-npm run sources -- fetch <name>  # re-download a source at its commit
+npm run sources                  # check sources out at their pinned commits
 npm run import                   # sources + curation → divisions/
 npm run import -- <key>          # one division
 npm run build                    # divisions → dist/
-npm run check                    # verify, re-import, compare, build
+npm run check                    # check sources, re-import, compare, build
 npm run lint
 npm run publish:r2               # upload dist/ to R2 as v/<hash>/
 ```
 
 Every commit passes `npm run lint` and `npm run check`.
+
+`npm run sources` checks out about 4.7 GB, nearly all of it Natural
+Earth. To move a source to upstream's latest commit, run
+`git submodule update --remote --depth 1 sources/<name>`, then
+`npm run import`, and commit the new pin with the rows it changes.
 
 ## Publishing
 
