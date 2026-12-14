@@ -1,9 +1,9 @@
 // sources/ + curation/ → divisions/<key>.geojsonl: the committed dataset,
-// one row per line. Then `npm run build`.
+// one row per line. Then `pnpm build`.
 //
-//   npm run import                   every division
-//   npm run import -- historical     only the named ones
-//   npm run import -- --out <dir>    write somewhere else (used by check)
+//   pnpm generate                    every division
+//   pnpm generate historical         only the named ones
+//   pnpm generate --out <dir>        write somewhere else (used by check)
 import { mkdirSync } from 'node:fs';
 
 import { isMain, ROWS, TMP, writeRows } from './common.mjs';

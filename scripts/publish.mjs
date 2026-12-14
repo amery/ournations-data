@@ -4,14 +4,15 @@
 // the bucket names the hash, the data commit and the manifest, and the app
 // reads it.
 //
-//   npm run publish:r2                 upload only (for trying a release:
-//                                      set the app's NUXT_PUBLIC_DATA_BASE
-//                                      to the printed URL)
-//   npm run publish:r2 -- --release    upload and make it current
-//   npm run publish:r2 -- --dry-run    print what would be uploaded
+//   pnpm publish:r2                upload only (for trying a release: set
+//                                  the app's NUXT_PUBLIC_DATA_BASE to the
+//                                  printed URL)
+//   pnpm publish:r2 --release      upload and make it current
+//   pnpm publish:r2 --dry-run      print what would be uploaded
 //
-// Needs Wrangler credentials: `wrangler login`, or CLOUDFLARE_API_TOKEN (R2
-// edit) and CLOUDFLARE_ACCOUNT_ID. Run `npm run build` first.
+// Needs Wrangler credentials: `pnpm exec wrangler login`, or
+// CLOUDFLARE_API_TOKEN (R2 edit) and CLOUDFLARE_ACCOUNT_ID. Run
+// `pnpm build` first.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -38,7 +39,7 @@ const files = readdirSync(DIST, { withFileTypes: true })
   .filter((entry) => entry.isFile() && !entry.name.startsWith('.'))
   .map((entry) => entry.name)
   .toSorted();
-if (!files.includes('manifest.json')) throw new Error('dist/ has no manifest.json: run npm run build');
+if (!files.includes('manifest.json')) throw new Error('dist/ has no manifest.json: run pnpm build');
 
 const digest = createHash('sha256');
 for (const file of files) digest.update(`${file}\0`).update(readFileSync(path.join(DIST, file))).update('\0');
@@ -50,8 +51,8 @@ function put(key, file, cacheControl) {
     console.log(`would put ${BUCKET}/${key} (${type}; ${cacheControl})`);
     return;
   }
-  execFileSync('npx', [
-    'wrangler', 'r2', 'object', 'put', `${BUCKET}/${key}`,
+  execFileSync('pnpm', [
+    'exec', 'wrangler', 'r2', 'object', 'put', `${BUCKET}/${key}`,
     '--file', file,
     '--content-type', type,
     '--cache-control', cacheControl,

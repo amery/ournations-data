@@ -22,7 +22,7 @@
     }
   ],
   "postUpdateOptions": [
-    "npmDedupe"
+    "pnpmDedupe"
   ],
   "rangeStrategy": "bump"
 }

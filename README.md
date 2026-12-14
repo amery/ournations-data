@@ -40,22 +40,29 @@ shared by the time slices of the same thing.
 ## Commands
 
 ```sh
-npm install
-npm run sources                  # check sources out at their pinned commits
-npm run import                   # sources + curation → divisions/
-npm run import -- <key>          # one division
-npm run build                    # divisions → dist/
-npm run check                    # check sources, re-import, compare, build
-npm run lint
-npm run publish:r2               # upload dist/ to R2 as v/<hash>/
+pnpm install
+pnpm sources                     # check sources out at their pinned commits
+pnpm generate                    # sources + curation → divisions/
+pnpm generate <key>              # one division
+pnpm build                       # divisions → dist/
+pnpm check                       # check sources, re-import, compare, build
+pnpm lint                        # fix what ESLint can, report the rest
+pnpm lint:check                  # report only (CI)
+pnpm precommit                   # lint, then check
+pnpm publish:r2                  # upload dist/ to R2 as v/<hash>/
+pnpm clean                       # remove build output and node_modules
 ```
 
-Every commit passes `npm run lint` and `npm run check`.
+`packageManager` in `package.json` pins the pnpm version, and pnpm
+switches to it when started with another. Node 24 and earlier include
+corepack: `corepack enable` puts `pnpm` on your path.
 
-`npm run sources` checks out about 4.7 GB, nearly all of it Natural
+Every commit passes `pnpm lint:check` and `pnpm check`.
+
+`pnpm sources` checks out about 4.7 GB, nearly all of it Natural
 Earth. To move a source to upstream's latest commit, run
 `git submodule update --remote --depth 1 sources/<name>`, then
-`npm run import`, and commit the new pin with the rows it changes.
+`pnpm generate`, and commit the new pin with the rows it changes.
 
 ## Publishing
 
@@ -67,12 +74,12 @@ and the manifest of timelines); the app reads it.
 
 Pushing to `main` publishes and makes the release current (GitHub Actions,
 `.github/workflows/data.yml`). To try data on an app preview without making
-it current, run `npm run build` and `npm run publish:r2`, then set the
+it current, run `pnpm build` and `pnpm publish:r2`, then set the
 app's `NUXT_PUBLIC_DATA_BASE` to the printed URL.
 
 R2 setup, once: create the bucket, connect the custom domain, and apply
 the CORS policy with
-`npx wrangler r2 bucket cors set ournations-data --file scripts/r2-cors.json`.
+`pnpm exec wrangler r2 bucket cors set ournations-data --file scripts/r2-cors.json`.
 
 ## Licences
 
