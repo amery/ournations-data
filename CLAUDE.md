@@ -27,8 +27,8 @@ See README.md. Run `npm run lint` and `npm run check` before every commit.
   they fix before pushing.
 * A source and the rows it changes go in the same commit; so do a curation
   table and its rows.
-* Commit messages end with the `Co-Authored-By` line only: no
-  `Claude-Session:` trailer or other session links.
+* No AI attribution in commits or pull requests: no `Co-Authored-By`,
+  "Generated with" or session links.
 
 ## Publishing
 
@@ -36,11 +36,9 @@ See README.md. Run `npm run lint` and `npm run check` before every commit.
   uploads `dist/` to `v/<hash>/` (immutable, cached for a year) and
   replaces `release.json` at the top of the bucket (cached for a minute).
   The app reads that file; nothing in the app changes when data does.
-* By hand from a cloud session: the Cloudflare token is a network secret
-  for api.cloudflare.com, so run Wrangler with
-  `CLOUDFLARE_API_TOKEN=proxy-injected` and
-  `CLOUDFLARE_ACCOUNT_ID=4a808e2cfd76cb70894c4c7de65db88d`. Publish
-  without `--release` unless asked: `--release` changes the live site.
+* By hand, Wrangler needs `wrangler login`, or `CLOUDFLARE_API_TOKEN`
+  (R2 edit) and `CLOUDFLARE_ACCOUNT_ID`. Publish without `--release`
+  unless asked: `--release` changes the live site.
 
 ## Licences
 
@@ -67,9 +65,3 @@ tsdoc comments. `npm run lint:fix` sorts imports and keys.
 * mapshaper writes a bare GeometryCollection when a layer has no fields:
   pass `geojson-type=FeatureCollection`. `-filter-fields` fails on a field
   no feature has. `-rename-fields new=old`, case-sensitive.
-
-## Open ideas
-
-* A natural-borders base (watersheds, ridgelines, rivers): divisions
-  snapped to it or assembled from its units, so borders are masked
-  programmatically and the stored shapes get simpler.
