@@ -2,9 +2,9 @@
 
 The data behind [Our Nations](https://ournations.earth), a globe of
 cultural, linguistic and Indigenous nations. This repository holds the
-upstream sources, our own curation, the dataset built from them, and the
+upstream sources, our own curation, the dataset built from them, the
 pipeline that publishes it to R2 (`data.ournations.earth`), where the app
-reads it.
+reads it, and `@ournations/data`, an npm package for reading it.
 
 The site is about peoples. State borders are only a reference, and UN
 definitions supersede any government's. Every claim names its source, and
@@ -20,6 +20,7 @@ sources/<name>.mjs     the files we use, and how we use them
 curation/              our editorial work (nations, UN positions, corrections)
 divisions/<key>.geojsonl  the dataset: one row per line
 scripts/               the pipeline
+packages/<name>/       packages of the pnpm workspace (@ournations/data)
 dist/                  build output, published to R2 (git-ignored)
 ```
 
@@ -48,7 +49,7 @@ pnpm build                       # divisions → dist/
 pnpm check                       # check sources, re-import, compare, build
 pnpm lint                        # fix what ESLint can, report the rest
 pnpm lint:check                  # report only (CI)
-pnpm precommit                   # lint, then check
+pnpm precommit                   # lint, check, then each package's precommit
 pnpm publish:r2                  # upload dist/ to R2 as v/<hash>/
 pnpm clean                       # remove build output and node_modules
 ```

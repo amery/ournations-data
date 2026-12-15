@@ -8,6 +8,7 @@ licence follows the directory:
 | `sources/<name>/` | the source's own (see `sources/<name>.json` and its licence file) | upstream data, a git submodule |
 | `sources/<name>.json`, `sources/<name>.mjs` | [MIT](LICENSES/MIT.txt) | how the pipeline reads each source |
 | `scripts/` | [MIT](LICENSES/MIT.txt) | the pipeline code |
+| `packages/` | [MIT](LICENSES/MIT.txt) | the packages' code |
 | `curation/` | [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt) | our editorial work: nation selections, UN positions, corrections |
 | `divisions/historical.geojsonl` | [GPL-3.0](LICENSES/GPL-3.0.txt) | derived from aourednik/historical-basemaps (GPL-3.0) |
 | `divisions/` (everything else) | [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt) | derived from public-domain sources and our curation |

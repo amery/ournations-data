@@ -40,7 +40,9 @@ jobs:
           node-version: 26
       - run: pnpm install --frozen-lockfile
       - run: pnpm sources
-      - run: pnpm lint:check
+      # The root's lint, then each package's checks: lint, type check,
+      # build and tests, and publint for a published package.
+      - run: pnpm prepack
       - run: pnpm check
       - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:

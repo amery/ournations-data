@@ -7,6 +7,10 @@ Data for the Our Nations globe (app: `amery/ournations`, which reads the
 published files from R2 and nothing else). Repository:
 `amery/ournations-data`, branch `main`.
 
+The repository is a pnpm workspace. The root package, private, is the
+pipeline; `packages/@ournations-data` is `@ournations/data` on npm, for
+reading the published data.
+
 ## Editorial principles
 
 * The site is about nations and peoples. State borders are only a
@@ -22,21 +26,24 @@ published files from R2 and nothing else). Repository:
 
 ## Commands
 
-See README.md. Run `pnpm precommit` (lint, then check) before every
-commit.
+See README.md. Run `pnpm precommit` (lint, check, then each package's
+precommit) before every commit.
 
 `packageManager` in `package.json` pins the pnpm version, and pnpm
-switches to it when started with another. `pnpm-workspace.yaml` holds
-pnpm's settings: `overrides`, and `allowBuilds`, the packages whose
-install scripts may run (`false`: mapshaper's native modules, which the
-pipeline doesn't need). After changing dependencies: `pnpm clean`, then
-`pnpm dedupe` (`clean` runs rimraf, so on a fresh checkout
-`pnpm install` comes first).
+switches to it when started with another. `pnpm-workspace.yaml` lists
+the workspace's `packages` and holds pnpm's settings: `overrides`, and
+`allowBuilds`, the packages whose install scripts may run (`false`:
+mapshaper's native modules, which the pipeline doesn't need). After
+changing dependencies: `pnpm clean`, then `pnpm dedupe` (`clean` runs
+rimraf, so on a fresh checkout `pnpm install` comes first).
 `pnpm generate` writes the rows to `divisions/` (committed), and
 `pnpm build` builds `dist/` from them (published, not committed).
 
 ## Commits
 
+* Subjects carry a prefix, `type(scope): summary`, in lower case:
+  `feat`, `fix`, `refactor`, `build`, `docs`, `chore(deps)`,
+  `release(@ournations/data)`.
 * Every commit must pass lint and check on its own (`check` imports from
   scratch and compares with the committed rows). Fold fixes into the commit
   they fix before pushing.
