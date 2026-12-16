@@ -9,7 +9,8 @@ published files from R2 and nothing else). Repository:
 
 The repository is a pnpm workspace. The root package, private, is the
 pipeline; `packages/@ournations-data` is `@ournations/data` on npm, for
-reading the published data.
+reading the published data; `packages/@ournations-test-utils` is
+`@ournations/test-utils`, private, the helpers of the packages' tests.
 
 ## Editorial principles
 

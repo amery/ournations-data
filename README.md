@@ -20,7 +20,7 @@ sources/<name>.mjs     the files we use, and how we use them
 curation/              our editorial work (nations, UN positions, corrections)
 divisions/<key>.geojsonl  the dataset: one row per line
 scripts/               the pipeline
-packages/<name>/       packages of the pnpm workspace (@ournations/data)
+packages/<name>/       packages of the pnpm workspace
 dist/                  build output, published to R2 (git-ignored)
 ```
 
