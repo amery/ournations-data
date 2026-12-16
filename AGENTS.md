@@ -8,9 +8,14 @@ published files from R2 and nothing else). Repository:
 `amery/ournations-data`, branch `main`.
 
 The repository is a pnpm workspace. The root package, private, is the
-pipeline; `packages/@ournations-data` is `@ournations/data` on npm, for
-reading the published data; `packages/@ournations-test-utils` is
-`@ournations/test-utils`, private, the helpers of the packages' tests.
+pipeline; the other packages are in `packages/`:
+
+* `packages/@ournations-data` is `@ournations/data` on npm, for reading
+  the published data;
+* `packages/@ournations-natural-earth` is `@ournations/natural-earth`,
+  private, for working with Natural Earth's data as its files hold it;
+* `packages/@ournations-test-utils` is `@ournations/test-utils`,
+  private, the helpers of the packages' tests.
 
 ## Editorial principles
 

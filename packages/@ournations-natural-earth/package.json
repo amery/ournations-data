@@ -1,0 +1,52 @@
+{
+  "name": "@ournations/natural-earth",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "For working with Natural Earth's data, as its files hold it",
+  "author": "Alejandro Mery <amery@apptly.co>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amery/ournations-data.git",
+    "directory": "packages/@ournations-natural-earth"
+  },
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    }
+  },
+  "scripts": {
+    "build": "obuild",
+    "clean": "rimraf dist node_modules",
+    "dev": "vitest watch",
+    "dev:prepare": "obuild --stub",
+    "lint": "eslint --fix .",
+    "lint:check": "eslint .",
+    "precommit": "run-s dev:prepare lint type-check build test",
+    "prepack": "run-s lint:check type-check build test",
+    "prepare": "cross-test -s dist/index.mjs || run-s dev:prepare",
+    "test": "vitest run",
+    "type-check": "run-s type-check:main type-check:tools type-check:tests",
+    "type-check:main": "tsc --noEmit",
+    "type-check:tests": "tsc --noEmit -p tsconfig.tests.json",
+    "type-check:tools": "tsc --noEmit -p tsconfig.tools.json"
+  },
+  "devDependencies": {
+    "@kagal/cross-test": "^0.1.3",
+    "@ournations/test-utils": "workspace:^",
+    "@poupe/eslint-config": "^0.10.2",
+    "@types/node": "^22.13.0",
+    "eslint": "^10.17.0",
+    "npm-run-all2": "^9.1.0",
+    "obuild": "^0.4.45",
+    "rimraf": "^6.1.5",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}
