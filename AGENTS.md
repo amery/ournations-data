@@ -12,6 +12,9 @@ pipeline; the other packages are in `packages/`:
 
 * `packages/@ournations-data` is `@ournations/data` on npm, for reading
   the published data;
+* `packages/@ournations-historical-basemaps` is
+  `@ournations/historical-basemaps`, private, for working with
+  historical-basemaps' data as its snapshots hold it;
 * `packages/@ournations-natural-earth` is `@ournations/natural-earth`,
   private, for working with Natural Earth's data as its files hold it;
 * `packages/@ournations-test-utils` is `@ournations/test-utils`,
