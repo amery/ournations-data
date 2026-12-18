@@ -23,7 +23,7 @@ jobs:
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
-          node-version: 26
+          node-version: 26.15.1
       # Without its native module, re2 falls back to RegExp, and the
       # validator warns that regex validation may be inaccurate.
       - run: pnpm dlx --allow-build=re2 --package=renovate renovate-config-validator --strict
