@@ -19,7 +19,7 @@
   "devDependencies": {
     "@poupe/eslint-config": "^0.10.2",
     "eslint": "^10.17.0",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "mapshaper": "^0.8.23",
     "npm-run-all2": "^9.1.0",
     "rimraf": "^6.1.5",
