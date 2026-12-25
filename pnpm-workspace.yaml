@@ -4,5 +4,5 @@ allowBuilds:
   msgpackr-extract: false
   workerd: true
 overrides:
-  katex: ^0.19.1
+  katex: ^0.19.2
   minimatch: ^11.0.13
